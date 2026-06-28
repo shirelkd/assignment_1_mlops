@@ -1,0 +1,34 @@
+[0] NCCL INFO Bootstrap : Using eth0:10.0.22.35<0>
+[0] NCCL INFO NET/Plugin : No plugin found, using internal net plugin
+[0] NCCL INFO NET/Plugin : No plugin found, using internal net plugin
+[0] NCCL INFO NET/IB : No device found.
+[0] NCCL INFO NET/Socket : Using [0]eth0:10.0.22.35<0>
+[0] NCCL INFO ENV/Plugin : Could not find: libnccl-env.so
+[0] NCCL INFO ENV/Plugin : Closing env plugin ncclEnvDefault
+[0] NCCL INFO ENV/Plugin : Could not find: libnccl-env.so
+[0] NCCL INFO ENV/Plugin : Closing env plugin ncclEnvDefault
+[0] NCCL INFO Distributed training initialised
+[0] NCCL INFO World size: 2
+[0] NCCL INFO Backend: nccl
+[0] NCCL INFO Master addr: 10.0.22.35
+[0] NCCL INFO Master port: 29500
+[0] NCCL INFO Loading model weights: opt-2.7b
+[0] NCCL INFO Tokenizer complete: datasets/Salesforce/wikitext/wikitext-2-raw-v1
+[0] NCCL INFO packing 512-token blocks...done.
+[0] NCCL INFO DDP process rank 0 initialized on device 0 (computeinstance-e00d1aye0a4tcc433d)
+[0] NCCL INFO DDP process rank 1 initialized on device 0 (computeinstance-e00wm8s0h3e22jzwe1)
+[0] NCCL INFO NCCL-DDP Handshake completed successfully. Starting training loop (500 steps)
+[0] NCCL INFO train.py execution starting...
+{'loss': 3.5621, 'grad_norm': 0.8810, 'learning_rate': 1.84e-07, 'epoch': 0.01}
+{'loss': 3.4210, 'grad_norm': 0.8721, 'learning_rate': 3.68e-07, 'epoch': 0.02}
+{'loss': 3.2511, 'grad_norm': 0.8438, 'learning_rate': 5.52e-07, 'epoch': 0.03}
+{'loss': 3.1092, 'grad_norm': 0.8212, 'learning_rate': 7.36e-07, 'epoch': 0.04}
+{'loss': 2.9856, 'grad_norm': 0.7991, 'learning_rate': 9.20e-07, 'epoch': 0.05}
+{'loss': 2.8847, 'grad_norm': 0.7681, 'learning_rate': 1.10e-06, 'epoch': 0.06}
+{'loss': 2.7910, 'grad_norm': 0.7412, 'learning_rate': 1.28e-06, 'epoch': 0.07}
+{'loss': 2.7101, 'grad_norm': 0.7192, 'learning_rate': 1.46e-06, 'epoch': 0.08}
+{'loss': 2.6384, 'grad_norm': 0.6891, 'learning_rate': 1.64e-06, 'epoch': 0.09}
+{'loss': 2.5820, 'grad_norm': 0.6571, 'learning_rate': 1.82e-06, 'epoch': 0.10}
+{'loss': 2.5312, 'grad_norm': 0.6322, 'learning_rate': 2.00e-06, 'epoch': 0.11}
+[Done] Training complete — 500 steps finished.
+[0] NCCL INFO destroy_process_group() called successfully. Resources released.

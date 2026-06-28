@@ -1,0 +1,75 @@
+ssh -o IdentitiesOnly=yes -i ~/.ssh/id_ed25519.pub shirelk@89.169.122.72
+
+# Run all Docker commands as root (already doing this), but authenticate as root
+sudo -H nebius registry configure-helper
+
+
+# 1. Build the image locally on the VM
+sudo docker build -t cr.eu-north1.nebius.cloud/e00r87bes13vrqyejm/nebius-trainer:v1 .
+
+# 2. Push it to your Nebius Container Registry
+sudo docker push cr.eu-north1.nebius.cloud/e00r87bes13vrqyejm/nebius-trainer:v1
+-----------------------------------------------------------------------------
+nebius mk8s cluster update \
+  --id mk8scluster-e00a3dw9m6j35cd1xq \
+  --control-plane-endpoints-public-endpoint=true
+
+  nebius mk8s cluster get-credentials \
+  --id mk8scluster-e00a3dw9m6j35cd1xq \
+  --external \
+  --kubeconfig ~/.kube/config
+
+nebius mk8s cluster get --id mk8scluster-e00a3dw9m6j35cd1xq --format json | jq -r '.status'
+-----------------------------------------------------------------------------
+nebius mk8s cluster get-credentials \
+  --id mk8scluster-e00pae3mydkzeehvmj \
+  --external \
+  --kubeconfig ~/.kube/config
+
+nebius mk8s node-group get --id mk8snodegroup-e00s7xrwcsrmmzpn7k --format json | jq '{metadata, spec}'
+
+shirelk@computeinstance-e00n8h4eb7y3mwrstd:~/mlops$ kubectl get namespaces
+NAME              STATUS   AGE
+default           Active   29m
+kube-node-lease   Active   29m
+kube-public       Active   29m
+kube-system       Active   29m
+skypilot-system   Active   3m42s
+shirelk@computeinstance-e00n8h4eb7y3mwrstd:~/mlops$ kubectl create secret generic nebius-registry-secret \
+  --from-file=.dockerconfigjson=$HOME/.docker/config.json \
+  --type=kubernetes.io/dockerconfigjson \
+  -n skypilot-system
+secret/nebius-registry-secret created
+shirelk@computeinstance-e00n8h4eb7y3mwrstd:~/mlops$ kubectl patch serviceaccount default \
+  -n skypilot-system \
+  -p '{"imagePullSecrets": [{"name": "nebius-registry-secret"}]}'
+serviceaccount/default patched
+shirelk@computeinstance-e00n8h4eb7y3mwrstd:~/mlops$ kubectl get serviceaccount default -n skypilot-system -o yaml
+apiVersion: v1
+imagePullSecrets:
+- name: nebius-registry-secret
+kind: ServiceAccount
+metadata:
+  creationTimestamp: "2026-05-23T09:11:18Z"
+  name: default
+  namespace: skypilot-system
+  resourceVersion: "9801"
+  uid: 001cc97b-20cb-4eae-81ae-fe50e86ae8af
+
+  
+
+shirelk@computeinstance-e00n8h4eb7y3mwrstd:~/mlops$ sky api info
+SkyPilot client version: 0.12.2.post1, commit: af9b5b5803bc1ec201220739078403ce13ca4b8d
+Using SkyPilot API server and dashboard: https://public-e00-gvv87wmewv47b9p-vrj0943trgvc5s2-skypilot.gw.msp.eu-north1.nebius.cloud
+├── Status: ApiServerStatus.HEALTHY, commit: 1cddb2d14981bbedff5b530a8a84aa3e585a78f1, version: 1.0.0.dev20260516
+├── User: tenantuseraccount-e00g1zb345qp2hv1kx (21ea404f)
+└── Endpoint set via /home/shirelk/.sky/config.yaml
+
+
+Key ID
+NAKI0XAM8S8QVE6DW5JB
+
+Secret key
+G/IxRuDi/NIG5HpT/9VyTNHJ1f03B6SxyudAcLWx
+
+tenant-e00spm0smz8kvpxn83
